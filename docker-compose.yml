@@ -1,0 +1,84 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bma-backend
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./backend:/var/www
+      - ./storage:/var/www/storage
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - DB_HOST=mysql
+      - REDIS_HOST=redis
+    networks:
+      - bma-network
+    depends_on:
+      - mysql
+      - redis
+
+  mysql:
+    image: mysql:8.0
+    container_name: bma-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: bestme_academy
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - bma-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: bma-redis
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    networks:
+      - bma-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: bma-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://app:8000
+    networks:
+      - bma-network
+    depends_on:
+      - app
+
+  nginx:
+    image: nginx:alpine
+    container_name: bma-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./backend:/var/www
+      - ./ssl:/etc/nginx/ssl
+    networks:
+      - bma-network
+    depends_on:
+      - app
+      - frontend
+
+volumes:
+  mysql-data:
+  redis-data:
+
+networks:
+  bma-network:
+    driver: bridge

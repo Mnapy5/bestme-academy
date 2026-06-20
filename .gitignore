@@ -1,0 +1,43 @@
+# Environnement
+.env
+.env.local
+.env.production
+
+# Dépendances
+/node_modules
+/vendor
+
+# Build
+/public/build
+/public/hot
+/storage/*.key
+
+# IDE
+.vscode
+.idea
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+storage/logs/*.log
+
+# Cache
+/bootstrap/cache/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+
+# Images uploadées (trop volumineuses)
+storage/app/public/*
+!storage/app/public/.gitignore
+
+# Tests
+.phpunit.result.cache
+
+# Backup
+*.sql
+*.sql.gz
