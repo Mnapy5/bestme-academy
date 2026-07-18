@@ -1,4 +1,4 @@
-import axios from 'axios';
+import api from '../../services/api';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
@@ -12,10 +12,10 @@ const Footer = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      await axios.post('/api/v1/newsletter/subscribe', { email });
+      await api.post('/newsletter/subscribe', { email });
       toast.success('Merci de votre abonnement !');
       setEmail('');
-    } catch (error) {
+    } catch {
       toast.error('Erreur lors de l\'abonnement');
     } finally {
       setLoading(false);
@@ -28,10 +28,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* About */}
           <div>
-            <Link to="/" className="flex items-center space-x-2 mb-6">
-              <span className="text-2xl font-heading font-bold">
-                <span className="text-bma-light">BestMe</span> Academy
-              </span>
+            <Link to="/" className="flex items-center mb-6">
+              <img
+                src="/images/LOGO BMA.png"
+                alt="BestMe Academy Logo"
+                className="h-12 w-auto object-contain"
+              />
             </Link>
             <p className="text-gray-400 mb-6">
               Former, inspirer et transformer la jeunesse congolaise pour bâtir

@@ -26,6 +26,71 @@ class Certificate extends Model
         'metadata' => 'array',
     ];
 
+    /**
+     * Génère un numéro de certificat unique
+     */
+    public static function generateCertificateNumber(): string
+    {
+        $year = date('Y');
+        $count = self::count() + 1;
+        $sequence = str_pad($count, 4, '0', STR_PAD_LEFT);
+
+        return "BMA-CERT-{$year}-{$sequence}";
+    }
+
+    /**
+     * Les mentions possibles
+     */
+    public static function grades(): array
+    {
+        return [
+            'excellent' => 'Excellent',
+            'tres_bien' => 'Très Bien',
+            'bien' => 'Bien',
+            'satisfaisant' => 'Satisfaisant',
+            'passable' => 'Passable',
+        ];
+    }
+
+    /**
+     * Vérifie si le certificat est valide
+     */
+    public function isValid(): bool
+    {
+        return $this->status === 'active';
+    }
+
+    /**
+     * Vérifie si le certificat est révoqué
+     */
+    public function isRevoked(): bool
+    {
+        return $this->status === 'revoked';
+    }
+
+    /**
+     * Vérifie si le certificat est expiré
+     */
+    public function isExpired(): bool
+    {
+        return $this->status === 'expired';
+    }
+
+    /**
+     * Révoque le certificat
+     */
+    public function revoke(string $reason = null): void
+    {
+        $this->update([
+            'status' => 'revoked',
+            'metadata' => array_merge($this->metadata ?? [], [
+                'revoked_at' => now()->toDateTimeString(),
+                'revoked_reason' => $reason,
+            ]),
+        ]);
+    }
+
+    // Relations
     public function user()
     {
         return $this->belongsTo(User::class);
@@ -41,11 +106,24 @@ class Certificate extends Model
         return $this->belongsTo(Formation::class);
     }
 
-    public static function generateNumber()
+    // Scopes
+    public function scopeActive($query)
     {
-        $prefix = 'BMA-CERT-';
-        $year = date('Y');
-        $sequence = str_pad(self::count() + 1, 4, '0', STR_PAD_LEFT);
-        return $prefix . $year . '-' . $sequence;
+        return $query->where('status', 'active');
+    }
+
+    public function scopeRevoked($query)
+    {
+        return $query->where('status', 'revoked');
+    }
+
+    public function scopeByGrade($query, string $grade)
+    {
+        return $query->where('grade', $grade);
+    }
+
+    public function scopeByYear($query, int $year)
+    {
+        return $query->whereYear('issue_date', $year);
     }
 }

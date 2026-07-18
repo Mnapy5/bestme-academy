@@ -1,5 +1,5 @@
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
-import axios from 'axios';
+import api from '../../services/api';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -7,11 +7,12 @@ import { useDebounce } from '../../hooks/useDebounce';
 
 const SearchModal = ({ isOpen, onClose }) => {
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState([]);
+  const [results, setResults] = useState({ formations: [], events: [], posts: [] });
   const [loading, setLoading] = useState(false);
   const inputRef = useRef(null);
   const navigate = useNavigate();
   const debouncedQuery = useDebounce(query, 300);
+  const hasQuery = debouncedQuery.length >= 2;
 
   useEffect(() => {
     if (isOpen && inputRef.current) {
@@ -19,19 +20,10 @@ const SearchModal = ({ isOpen, onClose }) => {
     }
   }, [isOpen]);
 
-  useEffect(() => {
-    if (debouncedQuery.length < 2) {
-      setResults([]);
-      return;
-    }
-
-    searchAll();
-  }, [debouncedQuery]);
-
-  const searchAll = async () => {
+  const searchAll = async (queryString) => {
     setLoading(true);
     try {
-      const response = await axios.get(`/api/v1/search?q=${debouncedQuery}`);
+      const response = await api.get(`/search?q=${queryString}`);
       setResults(response.data);
     } catch (error) {
       console.error('Search error:', error);
@@ -39,6 +31,18 @@ const SearchModal = ({ isOpen, onClose }) => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (!hasQuery) {
+      return;
+    }
+
+    const timeoutId = setTimeout(() => {
+      searchAll(debouncedQuery);
+    }, 0);
+
+    return () => clearTimeout(timeoutId);
+  }, [debouncedQuery, hasQuery]);
 
   const handleSelect = (item) => {
     navigate(item.url);

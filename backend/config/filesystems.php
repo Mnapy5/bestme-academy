@@ -41,7 +41,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/') . '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
@@ -58,6 +58,34 @@ return [
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
             'throw' => false,
             'report' => false,
+        ],
+
+        'profile-photos' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/profile-photos'),
+            'url' => env('APP_URL') . '/storage/profile-photos',
+            'visibility' => 'public',
+        ],
+
+        'materials' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/materials'),
+            'url' => env('APP_URL') . '/storage/materials',
+            'visibility' => 'public',
+        ],
+
+        'certificates' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/certificates'),
+            'url' => env('APP_URL') . '/storage/certificates',
+            'visibility' => 'public',
+        ],
+
+        'projects' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/projects'),
+            'url' => env('APP_URL') . '/storage/projects',
+            'visibility' => 'public',
         ],
 
     ],

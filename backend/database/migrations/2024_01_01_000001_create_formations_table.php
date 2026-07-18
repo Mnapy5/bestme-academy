@@ -13,16 +13,17 @@ return new class extends Migration
             $table->string('title');
             $table->string('slug')->unique();
             $table->text('description');
-            $table->text('objectives')->nullable();
+            $table->json('objectives')->nullable();
             $table->string('duration')->nullable();
             $table->decimal('price', 10, 2)->default(0);
             $table->string('image')->nullable();
-            $table->enum('status', ['draft', 'published', 'archived'])->default('draft');
+            $table->string('status')->default('draft'); // draft, published, archived
             $table->integer('max_students')->nullable();
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
             $table->string('category')->nullable();
             $table->json('prerequisites')->nullable();
+            $table->foreignId('instructor_id')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
             $table->softDeletes();
         });

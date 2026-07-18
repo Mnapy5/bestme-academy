@@ -1,0 +1,14 @@
+cd /var/www/html/bestme-academy
+
+# Créer les .gitkeep dans les dossiers vides
+touch storage/app/public/profile-photos/.gitkeep
+touch storage/app/public/blog-images/.gitkeep
+touch storage/app/public/materials/.gitkeep
+touch storage/app/public/certificates/.gitkeep
+touch storage/app/public/formation-images/.gitkeep
+touch storage/app/public/inscription-photos/.gitkeep
+touch storage/app/public/temp/.gitkeep
+touch storage/logs/.gitkeep
+touch storage/framework/cache/.gitkeep
+touch storage/framework/views/.gitkeep
+touch storage/framework/sessions/.gitkeep

@@ -6,6 +6,7 @@ const instance = axios.create({
     'Content-Type': 'application/json',
     'Accept': 'application/json',
   },
+  timeout: 10000, // 10 secondes timeout
 });
 
 // Request interceptor
@@ -24,11 +25,20 @@ instance.interceptors.request.use(
 
 // Response interceptor
 instance.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    // Normaliser la réponse
+    if (response.data && !response.data.data && Array.isArray(response.data)) {
+      response.data = { data: response.data };
+    }
+    return response;
+  },
   (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem('token');
-      window.location.href = '/login';
+      // Ne pas rediriger si on est déjà sur la page de login
+      if (!window.location.pathname.includes('/login')) {
+        window.location.href = '/login';
+      }
     }
     return Promise.reject(error);
   }

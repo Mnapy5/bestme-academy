@@ -11,6 +11,8 @@ class Formation extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
+        'user_id',
+        'formateur_id',
         'title',
         'slug',
         'description',
@@ -57,5 +59,15 @@ class Formation extends Model
             ->count();
 
         return max(0, $this->max_students - $inscribed);
+    }
+
+    public function formateur()
+    {
+        return $this->belongsTo(User::class, 'formateur_id');
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

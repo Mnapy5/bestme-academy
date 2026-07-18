@@ -1,43 +1,69 @@
-# Environnement
-.env
-.env.local
-.env.production
-
 # Dépendances
 /node_modules
 /vendor
 
+# Fichiers d'environnement
+.env
+.env.local
+.env.development
+.env.production
+
 # Build
 /public/build
 /public/hot
-/storage/*.key
+/storage/app/public/*
+!/storage/app/public/.gitkeep
+
+# Cache
+/bootstrap/cache/*
+/storage/framework/cache/*
+/storage/framework/views/*
+/storage/framework/sessions/*
+/storage/logs/*
+/storage/debugbar/*
 
 # IDE
-.vscode
-.idea
+.vscode/
+.idea/
 *.sublime-*
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Logs
-*.log
-storage/logs/*.log
+# Fichiers volumineux
+*.mp4
+*.mov
+*.avi
+*.zip
+*.rar
+*.7z
+*.pdf
+*.doc
+*.docx
 
-# Cache
-/bootstrap/cache/*
-storage/framework/cache/*
-storage/framework/sessions/*
-storage/framework/views/*
-
-# Images uploadées (trop volumineuses)
-storage/app/public/*
-!storage/app/public/.gitignore
+# Uploads utilisateurs (sauf .gitkeep)
+/storage/app/public/profile-photos/*
+!/storage/app/public/profile-photos/.gitkeep
+/storage/app/public/blog-images/*
+!/storage/app/public/blog-images/.gitkeep
+/storage/app/public/materials/*
+!/storage/app/public/materials/.gitkeep
+/storage/app/public/certificates/*
+!/storage/app/public/certificates/.gitkeep
+/storage/app/public/formation-images/*
+!/storage/app/public/formation-images/.gitkeep
+/storage/app/public/inscription-photos/*
+!/storage/app/public/inscription-photos/.gitkeep
+/storage/app/public/temp/*
+!/storage/app/public/temp/.gitkeep
 
 # Tests
-.phpunit.result.cache
+/coverage
+/.nyc_output
 
-# Backup
-*.sql
-*.sql.gz
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

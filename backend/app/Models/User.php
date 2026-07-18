@@ -6,11 +6,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use Spatie\Permission\Traits\HasRoles;
+// use Spatie\Permission\Traits\HasRoles; // Commenter cette ligne
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable, HasRoles;
+    use HasApiTokens, HasFactory, Notifiable;
+    // use HasRoles; // Commenter cette ligne
 
     protected $fillable = [
         'first_name',
@@ -30,6 +31,7 @@ class User extends Authenticatable
         'interest_domain',
         'photo',
         'bio',
+        'role',
         'is_active',
     ];
 
@@ -44,6 +46,7 @@ class User extends Authenticatable
         'is_active' => 'boolean',
     ];
 
+    // Relations
     public function inscriptions()
     {
         return $this->hasMany(Inscription::class);
@@ -76,13 +79,5 @@ class User extends Authenticatable
     public function getFullNameAttribute()
     {
         return trim("{$this->first_name} {$this->middle_name} {$this->last_name}");
-    }
-
-    public function getActiveFormationsAttribute()
-    {
-        return $this->inscriptions()
-            ->whereIn('status', ['confirmed', 'completed'])
-            ->with('formation')
-            ->get();
     }
 }
